@@ -5,14 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <script>try{var r=document.documentElement,t=localStorage.getItem('nc-theme'),f=localStorage.getItem('nc-fs');if(t==='dark'||t==='light')r.setAttribute('data-theme',t);if(f==='1'||f==='2')r.classList.add('fs-'+f)}catch(e){}</script>
 <base href="../../">
-<script>(function(){try{if(window.self!==window.top||localStorage.getItem('nc-lang')==='ko')return;var b=document.querySelector('base'),root=new URL(b?b.getAttribute('href'):'./',location.href).pathname,p=location.pathname;if(p.indexOf(root)!==0)return;var rest=p.slice(root.length);if(/^en(\/|$)/.test(rest))return;location.replace(root+'en/'+rest+location.search+location.hash)}catch(e){}})()</script>
 <title>미술 퀴즈 게임 · 노는창작자</title>
 <meta name="description" content="세계의 유명한 예술 작품을 감상하고 각 질문에 알맞은 답을 골라 보세요.">
 
 <link rel="canonical" href="https://noneuncreator.com/games/art-quiz/">
 <link rel="alternate" hreflang="ko" href="https://noneuncreator.com/games/art-quiz/">
 <link rel="alternate" hreflang="en" href="https://noneuncreator.com/en/games/art-quiz/">
-<link rel="alternate" hreflang="x-default" href="https://noneuncreator.com/en/games/art-quiz/">
+<link rel="alternate" hreflang="x-default" href="https://noneuncreator.com/games/art-quiz/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="노는창작자 Noneun Creator">
 <meta property="og:title" content="미술 퀴즈 게임 · 노는창작자">
@@ -142,24 +141,6 @@
       </form>
     </div>
   </section>
-  <section class="section qotd-sec" aria-labelledby="qotd-label">
-    <div class="wrap">
-      <div class="qotd" id="qotd">
-        <div class="qotd-top"><span class="eyebrow" id="qotd-label">오늘의 명언</span><span class="qotd-date" id="qotd-date"></span></div>
-        <figure class="qotd-quote" aria-live="polite">
-          <blockquote id="qotd-text">창작하기에 늦은 때란 없습니다.</blockquote>
-          <p class="qotd-orig" id="qotd-orig" lang="ko" hidden></p>
-          <figcaption><span id="qotd-by">노는창작자</span><span class="qotd-note" id="qotd-note" hidden></span></figcaption>
-        </figure>
-        <div class="qotd-actions">
-          <button class="btn btn-primary" type="button" id="qotd-next"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg>다른 명언 보기</button>
-          <button class="btn btn-ghost" type="button" id="qotd-today" hidden>오늘의 명언으로</button>
-          <button class="btn btn-ghost" type="button" id="qotd-share"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span id="qotd-share-label">공유하기</span></button>
-        </div>
-      </div>
-    </div>
-  </section>
-
 
   <section class="section">
     <div class="wrap split">
@@ -331,7 +312,7 @@
   <section class="section">
     <div class="wrap">
       <div class="filters" role="group" aria-label="분야">
-        <button class="chip" type="button" data-cat="all" aria-pressed="true">전체</button><button class="chip" type="button" data-cat="beauty" aria-pressed="false">뷰티</button><button class="chip" type="button" data-cat="cooking" aria-pressed="false">요리</button><button class="chip" type="button" data-cat="travel" aria-pressed="false">여행</button><button class="chip" type="button" data-cat="vlog" aria-pressed="false">브이로그</button>
+        <button class="chip" type="button" data-cat="all" aria-pressed="true">전체</button><button class="chip" type="button" data-cat="beauty" aria-pressed="false">뷰티</button><button class="chip" type="button" data-cat="cooking" aria-pressed="false">요리</button><button class="chip" type="button" data-cat="fitness" aria-pressed="false">운동</button><button class="chip" type="button" data-cat="hobbies" aria-pressed="false">취미</button><button class="chip" type="button" data-cat="travel" aria-pressed="false">여행</button><button class="chip" type="button" data-cat="vlog" aria-pressed="false">브이로그</button>
       </div>
       <p class="count" id="creator-count" aria-live="polite"></p>
       <div class="grid g4 keep2" id="creator-grid"></div>
