@@ -1,8 +1,9 @@
-/* Noneun Creator: Quote of the Day (home page).
-   Everyone sees the same quote on the same day; "Another quote" steps through the rest.
+/* Noneun Creator: Quote of the Day, a small floating button (bottom right) on the home page.
+   Everyone sees the same quote on the same day. The card opens whenever the home page loads; "Another quote" steps through the rest.
    Each quote: en, ko (Korean text), by / byKo (who said it), note / noteKo (optional context),
    orig (optional: the Korean original, shown under the English on the English site). */
 (function(){
+if(window.NC_QUOTES)return;
 const Q=[
 {en:"Creativity takes courage.",ko:"창의력에는 용기가 필요합니다.",by:"Henri Matisse",byKo:"앙리 마티스"},
 {en:"The worst enemy to creativity is self-doubt.",ko:"창의력의 가장 큰 적은 자기 의심입니다.",by:"Sylvia Plath",byKo:"실비아 플라스",note:"The Unabridged Journals of Sylvia Plath",noteKo:"『실비아 플라스의 일기』"},
@@ -82,53 +83,82 @@ const Q=[
 ];
 window.NC_QUOTES=Q;
 
-const box=document.getElementById('qotd');if(!box)return;
+
 const SITE=window.SITE||{},EN=(SITE.lang||document.documentElement.lang)==='en';
 const T=(ko,en)=>EN?en:ko;
-const $=s=>box.querySelector(s);
 
 /* Fixed shuffle so neighbouring days don't share an author, the same for every visitor. */
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 const order=Q.map((_,i)=>i),r=rng(20261129);
 for(let i=order.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
-
 const now=new Date();
 const day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
 const today=((day%order.length)+order.length)%order.length;
 let pos=today;
 
-$('#qotd-date').textContent=now.toLocaleDateString(EN?'en-US':'ko-KR',{weekday:'long',month:'long',day:'numeric'});
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const quoteIc='<i class="qd-mark" aria-hidden="true">\u201C</i>';
+const w=document.createElement('div');
+w.className='qd';w.hidden=true;
+w.innerHTML=`
+<div class="qd-panel" id="qd-panel" role="dialog" aria-labelledby="qd-label" hidden>
+ <div class="qd-top"><div><b class="qd-label" id="qd-label"></b><span class="qd-date" id="qd-date"></span></div>
+  <button class="qd-x" type="button" id="qd-close" aria-label="${T('닫기','Close')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <figure class="qd-quote" aria-live="polite">
+  <blockquote id="qd-text"></blockquote>
+  <p class="qd-orig" id="qd-orig" lang="ko" hidden></p>
+  <figcaption><span id="qd-by"></span><span class="qd-note" id="qd-note" hidden></span></figcaption>
+ </figure>
+ <div class="qd-actions">
+  <button class="btn btn-primary btn-sm" type="button" id="qd-next">${T('다른 명언','Another quote')}</button>
+  <button class="btn btn-ghost btn-sm" type="button" id="qd-share"><span id="qd-share-label">${T('공유','Share')}</span></button>
+ </div>
+ <button class="qd-today" type="button" id="qd-today" hidden>${T('오늘의 명언으로 돌아가기','Back to today’s quote')}</button>
+</div>
+<button class="qd-fab" type="button" id="qd-fab" aria-expanded="false" aria-controls="qd-panel">${quoteIc}<span>${T('오늘의 명언','Today’s quote')}</span></button>`;
+document.body.appendChild(w);
+const $=s=>w.querySelector(s),panel=$('#qd-panel'),fab=$('#qd-fab');
 
-function text(q){return T(q.ko,q.en)}
-function who(q){const n=T(q.byKo,q.by);return q.att?T(n+' (전해지는 말)','Attributed to '+n):n}
+$('#qd-date').textContent=now.toLocaleDateString(EN?'en-US':'ko-KR',{month:'long',day:'numeric'});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const text=q=>T(q.ko,q.en);
+const who=q=>{const n=T(q.byKo,q.by);return q.att?T(n+' (전해지는 말)','Attributed to '+n):n};
 function paint(){
  const q=Q[order[pos]];
- $('#qotd-text').textContent=text(q);
- $('#qotd-by').textContent=who(q);
- const note=T(q.noteKo,q.note)||'';
- $('#qotd-note').textContent=note;$('#qotd-note').hidden=!note;
- const orig=EN&&q.orig?q.orig:'';
- $('#qotd-orig').textContent=orig;$('#qotd-orig').hidden=!orig;
- $('#qotd-today').hidden=pos===today;
- $('#qotd-label').textContent=pos===today?T('오늘의 명언','Quote of the day'):T('또 다른 명언','Another quote');
+ $('#qd-text').textContent=text(q);
+ $('#qd-by').textContent=who(q);
+ const note=T(q.noteKo,q.note)||'';$('#qd-note').textContent=note;$('#qd-note').hidden=!note;
+ const orig=EN&&q.orig?q.orig:'';$('#qd-orig').textContent=orig;$('#qd-orig').hidden=!orig;
+ $('#qd-today').hidden=pos===today;
+ $('#qd-label').textContent=pos===today?T('오늘의 명언','Quote of the day'):T('또 다른 명언','Another quote');
 }
 function swap(next){
- const fig=$('.qotd-quote');
+ const fig=$('.qd-quote');
  if(reduce){pos=next;paint();return}
- fig.classList.add('is-out');
- setTimeout(()=>{pos=next;paint();fig.classList.remove('is-out')},180);
+ fig.classList.add('is-out');setTimeout(()=>{pos=next;paint();fig.classList.remove('is-out')},160);
 }
-$('#qotd-next').addEventListener('click',()=>swap((pos+1)%order.length));
-$('#qotd-today').addEventListener('click',()=>swap(today));
+function open(focus){panel.hidden=false;fab.setAttribute('aria-expanded','true');w.classList.add('is-open');if(focus)$('#qd-close').focus()}
+function close(refocus){if(panel.hidden)return;panel.hidden=true;fab.setAttribute('aria-expanded','false');w.classList.remove('is-open');if(refocus)fab.focus()}
+fab.addEventListener('click',()=>panel.hidden?open(true):close(false));
+$('#qd-close').addEventListener('click',()=>close(true));
+$('#qd-next').addEventListener('click',()=>swap((pos+1)%order.length));
+$('#qd-today').addEventListener('click',()=>swap(today));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close(true)});
+document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!w.contains(e.target))close(false)});
 
-const shareBtn=$('#qotd-share'),shareLbl=$('#qotd-share-label');
-const shareText=()=>{const q=Q[order[pos]];return `“${text(q)}” — ${who(q)}`};
-shareBtn.addEventListener('click',async()=>{
- const t=shareText(),url=location.origin+location.pathname;
+const shareLbl=$('#qd-share-label');
+$('#qd-share').addEventListener('click',async()=>{
+ const q=Q[order[pos]],t=`“${text(q)}” — ${who(q)}`,url=location.origin+location.pathname;
  if(navigator.share){try{await navigator.share({title:T('노는창작자 오늘의 명언','Noneun Creator · Quote of the day'),text:t,url});return}catch(e){if(e&&e.name==='AbortError')return}}
- try{await navigator.clipboard.writeText(t+'\n'+url);shareLbl.textContent=T('복사했어요','Copied');setTimeout(()=>{shareLbl.textContent=T('공유하기','Share')},2000)}catch(e){}
+ try{await navigator.clipboard.writeText(t+'\n'+url);shareLbl.textContent=T('복사했어요','Copied');setTimeout(()=>{shareLbl.textContent=T('공유','Share')},2000)}catch(e){}
 });
 
+/* Show on the home page only; the card opens every time the home page loads. */
+function onRoute(page){
+ const home=page==='home';
+ w.hidden=!home;
+ if(home)open(false);else close(false);
+}
+document.addEventListener('nc:route',e=>onRoute(e.detail&&e.detail.page));
+if(window.NC&&window.NC.last)onRoute(window.NC.last.page);
 paint();
 })();

@@ -1,4 +1,7 @@
 /* Noneun Creator site script. Clean-URL router + page rendering (ko / en). */
+/* English first: a first-time visitor on a Korean page is sent to the same page in English.
+ Anyone who picks 한국어 with the language button stays on Korean (remembered in this browser). */
+(function(){try{if(window.self!==window.top)return;var L=(window.SITE&&window.SITE.lang)||document.documentElement.lang;if(L!=='ko'||localStorage.getItem('nc-lang')==='ko')return;var b=document.querySelector('base'),root=new URL(b?b.getAttribute('href'):'./',location.href).pathname,p=location.pathname;if(p.indexOf(root)!==0)return;var rest=p.slice(root.length);if(/^en(\/|$)/.test(rest))return;document.documentElement.style.visibility='hidden';location.replace(root+'en/'+rest+location.search+location.hash)}catch(e){}})();
 (function(){
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const SITE=window.SITE||{};
@@ -231,3 +234,5 @@ $$('form[data-fs]').forEach(f=>f.addEventListener('submit',e=>{
 
 route();
 })();
+/* Quote of the day (floating button on the home page) */
+if(!window.NC_QUOTES){const q=document.createElement('script');q.src='assets/quotes.js';document.body.appendChild(q)}
