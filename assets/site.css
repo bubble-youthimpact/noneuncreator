@@ -619,3 +619,6 @@ html.is-dark .theme-btn .t-sun{display:block}html.is-dark .theme-btn .t-moon{dis
 .thanks .big svg{width:42px;height:42px}
 .empty{color:var(--muted);text-align:center;padding:40px 20px;border:1.5px dashed var(--line);border-radius:var(--r-lg)}
 .center{text-align:center}
+
+/* Quote of the day was removed; hide any leftover markup from older page files */
+.qotd-sec,.qd{display:none!important}
