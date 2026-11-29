@@ -3,7 +3,6 @@
    Each quote: en, ko (Korean text), by / byKo (who said it), note / noteKo (optional context),
    orig (optional: the Korean original, shown under the English on the English site). */
 (function(){
-if(window.NC_QUOTES)return;
 const Q=[
 {en:"Creativity takes courage.",ko:"창의력에는 용기가 필요합니다.",by:"Henri Matisse",byKo:"앙리 마티스"},
 {en:"The worst enemy to creativity is self-doubt.",ko:"창의력의 가장 큰 적은 자기 의심입니다.",by:"Sylvia Plath",byKo:"실비아 플라스",note:"The Unabridged Journals of Sylvia Plath",noteKo:"『실비아 플라스의 일기』"},
@@ -81,7 +80,6 @@ const Q=[
 {en:"Gather specks of dust and you make a mountain.",ko:"티끌 모아 태산.",by:"Korean proverb",byKo:"한국 속담",note:"Small efforts add up to something great.",noteKo:"작은 노력이 모이면 큰일을 이룹니다.",orig:"티끌 모아 태산"},
 {en:"Even a sheet of paper is lighter when two people lift it.",ko:"백지장도 맞들면 낫다.",by:"Korean proverb",byKo:"한국 속담",note:"Everything is easier together.",noteKo:"무슨 일이든 함께하면 쉬워집니다.",orig:"백지장도 맞들면 낫다"}
 ];
-window.NC_QUOTES=Q;
 
 
 const SITE=window.SITE||{},EN=(SITE.lang||document.documentElement.lang)==='en';
@@ -159,6 +157,5 @@ function onRoute(page){
  if(home)open(false);else close(false);
 }
 document.addEventListener('nc:route',e=>onRoute(e.detail&&e.detail.page));
-if(window.NC&&window.NC.last)onRoute(window.NC.last.page);
 paint();
 })();

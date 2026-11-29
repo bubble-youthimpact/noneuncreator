@@ -620,8 +620,6 @@ html.is-dark .theme-btn .t-sun{display:block}html.is-dark .theme-btn .t-moon{dis
 .empty{color:var(--muted);text-align:center;padding:40px 20px;border:1.5px dashed var(--line);border-radius:var(--r-lg)}
 .center{text-align:center}
 
-/* hide the old in-page quote section left in older page files */
-.qotd-sec{display:none!important}
 
 /* Quote of the day: floating button + small card (home page) */
 .qd{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:90;display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:none}

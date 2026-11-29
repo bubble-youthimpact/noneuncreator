@@ -1,7 +1,4 @@
 /* Noneun Creator site script. Clean-URL router + page rendering (ko / en). */
-/* English first: a first-time visitor on a Korean page is sent to the same page in English.
- Anyone who picks 한국어 with the language button stays on Korean (remembered in this browser). */
-(function(){try{if(window.self!==window.top)return;var L=(window.SITE&&window.SITE.lang)||document.documentElement.lang;if(L!=='ko'||localStorage.getItem('nc-lang')==='ko')return;var b=document.querySelector('base'),root=new URL(b?b.getAttribute('href'):'./',location.href).pathname,p=location.pathname;if(p.indexOf(root)!==0)return;var rest=p.slice(root.length);if(/^en(\/|$)/.test(rest))return;document.documentElement.style.visibility='hidden';location.replace(root+'en/'+rest+location.search+location.hash)}catch(e){}})();
 (function(){
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const SITE=window.SITE||{};
@@ -24,9 +21,6 @@ function curPath(){let p=decodeURI(location.pathname);if(!p.startsWith(ROOT))ret
 const {faqs,creators:allCreators,courses,extras,events,posts}=DATA;
 const creators=allCreators.filter(c=>c.show).reverse();
 const CAT={beauty:T('뷰티','Beauty'),cooking:T('요리','Cooking'),fitness:T('운동','Fitness'),hobbies:T('취미','Hobbies'),travel:T('여행','Travel'),vlog:T('브이로그','Vlogs')};
-/* some older entries use "vlogs" / "traveling"; match them to the filter buttons */
-const CAT_ALIAS={vlogs:'vlog',traveling:'travel'};
-creators.forEach(c=>{c.cats=[...new Set((c.cats||[]).map(t=>CAT_ALIAS[t]||t))]});
 
 /* Lightbox */
 const lb=$('#lightbox');let lbList=[],lbI=0,lbReturn=null;const lbSets={};
@@ -57,8 +51,6 @@ function renderCreators(cat){
  $('#creator-grid').innerHTML=list.map(c=>`<a class="creator" href="${href('creators/'+c.slug)}"><img src="${c.pic}" alt="" loading="lazy"><b>${esc(c.name)}</b>${catTags(c)}</a>`).join('');
  $('#creator-count').textContent=list.length?T(`크리에이터 ${list.length}명`,`${list.length} creator${list.length>1?'s':''}`):T('이 분야의 크리에이터를 곧 소개할게요.','Creators in this topic are coming soon.');
 }
-/* category buttons are built from CAT, so a new category only needs adding above */
-{const row=$('.chip')&&$('.chip').parentElement;if(row)row.innerHTML=[['all',T('전체','All')],...Object.entries(CAT)].map(([k,v],i)=>`<button class="chip" type="button" data-cat="${k}" aria-pressed="${i===0}">${esc(v)}</button>`).join('')}
 $$('.chip').forEach(b=>b.addEventListener('click',()=>{$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderCreators(b.dataset.cat)}));
 renderCreators('all');
 const vcard=v=>`<a class="card" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener"><div class="vthumb"><img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pbtn">${ic('play')}</span></div><div class="card-body"><h3>${esc(v.title)}</h3><div class="card-meta"><span>${ic('ext')} ${T('유튜브에서 보기','Watch on YouTube')}</span></div></div></a>`;
@@ -183,8 +175,6 @@ function route(){
 }
 window.NC={go,href,T,EN,LANG,courses,inFrame,last:null};
 window.addEventListener('popstate',route);
-/* remember the language a visitor picks (English is the default for first visits) */
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-lang-link]');if(!a)return;const l=a.getAttribute('hreflang')||a.getAttribute('lang');if(l==='ko'||l==='en'){try{localStorage.setItem('nc-lang',l)}catch(x){}}},true);
 document.addEventListener('click',e=>{
  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  const a=e.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download'))return;
@@ -239,5 +229,3 @@ $$('form[data-fs]').forEach(f=>f.addEventListener('submit',e=>{
 
 route();
 })();
-/* Quote of the day (floating button on the home page) */
-if(!window.NC_QUOTES){const q=document.createElement('script');q.src='assets/quotes.js';document.body.appendChild(q)}
