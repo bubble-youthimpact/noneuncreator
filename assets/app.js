@@ -23,7 +23,10 @@ function curPath(){let p=decodeURI(location.pathname);if(!p.startsWith(ROOT))ret
 
 const {faqs,creators:allCreators,courses,extras,events,posts}=DATA;
 const creators=allCreators.filter(c=>c.show).reverse();
-const CAT={beauty:T('뷰티','Beauty'),cooking:T('요리','Cooking'),travel:T('여행','Travel'),vlog:T('브이로그','Vlogs')};
+const CAT={beauty:T('뷰티','Beauty'),cooking:T('요리','Cooking'),fitness:T('운동','Fitness'),hobbies:T('취미','Hobbies'),travel:T('여행','Travel'),vlog:T('브이로그','Vlogs')};
+/* some older entries use "vlogs" / "traveling"; match them to the filter buttons */
+const CAT_ALIAS={vlogs:'vlog',traveling:'travel'};
+creators.forEach(c=>{c.cats=[...new Set((c.cats||[]).map(t=>CAT_ALIAS[t]||t))]});
 
 /* Lightbox */
 const lb=$('#lightbox');let lbList=[],lbI=0,lbReturn=null;const lbSets={};
@@ -54,6 +57,8 @@ function renderCreators(cat){
  $('#creator-grid').innerHTML=list.map(c=>`<a class="creator" href="${href('creators/'+c.slug)}"><img src="${c.pic}" alt="" loading="lazy"><b>${esc(c.name)}</b>${catTags(c)}</a>`).join('');
  $('#creator-count').textContent=list.length?T(`크리에이터 ${list.length}명`,`${list.length} creator${list.length>1?'s':''}`):T('이 분야의 크리에이터를 곧 소개할게요.','Creators in this topic are coming soon.');
 }
+/* category buttons are built from CAT, so a new category only needs adding above */
+{const row=$('.chip')&&$('.chip').parentElement;if(row)row.innerHTML=[['all',T('전체','All')],...Object.entries(CAT)].map(([k,v],i)=>`<button class="chip" type="button" data-cat="${k}" aria-pressed="${i===0}">${esc(v)}</button>`).join('')}
 $$('.chip').forEach(b=>b.addEventListener('click',()=>{$$('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));renderCreators(b.dataset.cat)}));
 renderCreators('all');
 const vcard=v=>`<a class="card" href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener"><div class="vthumb"><img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="pbtn">${ic('play')}</span></div><div class="card-body"><h3>${esc(v.title)}</h3><div class="card-meta"><span>${ic('ext')} ${T('유튜브에서 보기','Watch on YouTube')}</span></div></div></a>`;
