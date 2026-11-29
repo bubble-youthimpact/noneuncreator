@@ -49,7 +49,7 @@ $('#faq').innerHTML=faqs.map((f,i)=>`<details${i===0?' open':''}><summary>${esc(
 /* Creators */
 const catTags=c=>`<div class="tags">${c.cats.map(t=>`<span class="tag">${esc(CAT[t]||t)}</span>`).join('')}</div>`;
 const tile=(c,dup)=>`<a class="cover-tile" href="${href('creators/'+c.slug)}"${dup?' aria-hidden="true" tabindex="-1"':''}><img src="${c.cover}" alt="" loading="lazy"><span>${esc(c.name)}</span></a>`;
-const mc=creators.filter(c=>c.cover);
+const mc=creators.filter(c=>c.cover&&c.marquee!==false); /* "marquee": false keeps a creator out of the home page strip */
 $('#marquee-track').innerHTML=mc.map(c=>tile(c)).join('')+mc.map(c=>tile(c,true)).join('');
 $('#marquee-track').style.setProperty('--dur',(mc.length*5)+'s');
 function renderCreators(cat){
