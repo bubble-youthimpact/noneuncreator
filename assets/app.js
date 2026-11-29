@@ -239,3 +239,5 @@ $$('form[data-fs]').forEach(f=>f.addEventListener('submit',e=>{
 
 route();
 })();
+/* Quote of the day (floating button on the home page) */
+if(!window.NC_QUOTES){const q=document.createElement('script');q.src='assets/quotes.js';document.body.appendChild(q)}

@@ -620,5 +620,34 @@ html.is-dark .theme-btn .t-sun{display:block}html.is-dark .theme-btn .t-moon{dis
 .empty{color:var(--muted);text-align:center;padding:40px 20px;border:1.5px dashed var(--line);border-radius:var(--r-lg)}
 .center{text-align:center}
 
-/* Quote of the day was removed; hide any leftover markup from older page files */
-.qotd-sec,.qd{display:none!important}
+/* hide the old in-page quote section left in older page files */
+.qotd-sec{display:none!important}
+
+/* Quote of the day: floating button + small card (home page) */
+.qd{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:90;display:flex;flex-direction:column;align-items:flex-end;gap:12px;pointer-events:none}
+.qd>*{pointer-events:auto}
+.qd[hidden],.qd-panel[hidden]{display:none}
+.qd svg{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.qd-fab{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 20px 0 16px;border:0;border-radius:999px;background:var(--blue);color:var(--on-blue);font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;box-shadow:0 8px 24px rgba(16,32,120,.28);transition:background .15s,transform .15s}
+.qd-mark{font:700 2.1rem/1 Georgia,"Times New Roman",serif;font-style:normal;height:.5em;margin-top:.02em}
+.qd-fab:hover{background:var(--blue-hover)}
+.qd.is-open .qd-fab{background:var(--surface);color:var(--blue-text);box-shadow:0 4px 14px rgba(16,24,64,.14),inset 0 0 0 1.5px var(--line)}
+.qd-panel{width:min(360px,calc(100vw - 32px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:18px 20px 16px;box-shadow:0 18px 48px rgba(16,24,64,.18);animation:qd-in .2s ease-out}
+@keyframes qd-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.qd-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}
+.qd-label{display:block;font-size:.82rem;color:var(--blue-text);letter-spacing:.02em}
+.qd-date{display:block;font-size:.8rem;color:var(--muted);line-height:1.4}
+.qd-x{display:grid;place-items:center;width:40px;height:40px;margin:-6px -8px 0 0;border:0;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer}
+.qd-x:hover{background:var(--band);color:var(--ink)}
+.qd-quote{margin:0;transition:opacity .16s,transform .16s}
+.qd-quote.is-out{opacity:0;transform:translateY(4px)}
+.qd-quote blockquote{margin:0;font-size:1.12rem;line-height:1.55;font-weight:700;letter-spacing:-.01em}
+.qd-orig{margin:6px 0 0;font-size:.9rem;color:var(--muted)}
+.qd-quote figcaption{margin-top:10px;font-size:.92rem;font-weight:700;color:var(--blue-text)}
+.qd-quote figcaption::before{content:"— "}
+.qd-note{display:block;font-weight:400;font-size:.84rem;color:var(--muted);line-height:1.5}
+.qd-actions{display:flex;gap:8px;margin-top:14px}
+.qd-actions .btn{flex:1}
+.qd-today{display:block;margin:10px auto 0;padding:6px 10px;border:0;background:none;color:var(--muted);font:inherit;font-size:.85rem;text-decoration:underline;cursor:pointer}
+@media (max-width:520px){.qd-fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.qd-fab{width:56px;height:56px;padding:0;justify-content:center}.qd-mark{font-size:2.6rem}}
+@media (prefers-reduced-motion:reduce){.qd-panel{animation:none}}
