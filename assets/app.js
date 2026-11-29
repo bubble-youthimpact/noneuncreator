@@ -175,6 +175,8 @@ function route(){
 }
 window.NC={go,href,T,EN,LANG,courses,inFrame,last:null};
 window.addEventListener('popstate',route);
+/* remember the language a visitor picks (English is the default for first visits) */
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-lang-link]');if(!a)return;const l=a.getAttribute('hreflang')||a.getAttribute('lang');if(l==='ko'||l==='en'){try{localStorage.setItem('nc-lang',l)}catch(x){}}},true);
 document.addEventListener('click',e=>{
  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  const a=e.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download'))return;

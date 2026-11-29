@@ -619,3 +619,21 @@ html.is-dark .theme-btn .t-sun{display:block}html.is-dark .theme-btn .t-moon{dis
 .thanks .big svg{width:42px;height:42px}
 .empty{color:var(--muted);text-align:center;padding:40px 20px;border:1.5px dashed var(--line);border-radius:var(--r-lg)}
 .center{text-align:center}
+
+/* Quote of the day (home) */
+.qotd-sec{padding-block:64px 8px}
+.qotd{position:relative;overflow:hidden;background:var(--blue-soft);border-radius:28px;padding:clamp(32px,5vw,56px) clamp(22px,6vw,72px);text-align:center}
+.qotd::before{content:"\201C";position:absolute;left:clamp(10px,3vw,34px);top:-.18em;font:800 clamp(7rem,16vw,11rem)/1 Georgia,"Times New Roman",serif;color:var(--blue);opacity:.14;pointer-events:none}
+.qotd-top{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.qotd-top .eyebrow{margin:0}
+.qotd-date{font-size:.9rem;font-weight:500;color:var(--muted)}
+.qotd-date::before{content:"·";margin-right:10px;color:var(--faint)}
+.qotd-quote{margin:0 auto;max-width:36em;transition:opacity .18s,transform .18s}
+.qotd-quote.is-out{opacity:0;transform:translateY(6px)}
+.qotd-quote blockquote{margin:0;font-size:clamp(1.35rem,3.2vw,2rem);line-height:1.5;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.qotd-orig{margin:14px 0 0;font-size:1rem;color:var(--muted)}
+.qotd-quote figcaption{margin-top:20px;font-size:1.05rem;font-weight:700;color:var(--blue-text)}
+.qotd-quote figcaption::before{content:"— "}
+.qotd-note{display:block;margin-top:4px;font-size:.92rem;font-weight:400;color:var(--muted)}
+.qotd-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:30px}
+@media (max-width:520px){.qotd-sec{padding-top:44px}.qotd-top{flex-direction:column;gap:2px}.qotd-date::before{content:none}.qotd{border-radius:22px}.qotd-actions .btn{flex:1 1 100%}}
